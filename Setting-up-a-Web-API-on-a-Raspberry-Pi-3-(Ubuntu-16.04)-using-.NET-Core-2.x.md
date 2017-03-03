@@ -19,56 +19,39 @@ https://dotnetcli.blob.core.windows.net/dotnet/Sdk/master/dotnet-dev-win-x64.lat
 
 5. Create a project using `dotnet new webapi`
 
-6. Update your `.csproj` so that the `<PropertyGroup>` looks like this:  
+6. Update your `.csproj` so that it looks like this:  
    ```
-   <PropertyGroup>
-     <TargetFramework>netcoreapp2.0</TargetFramework>
-     <RuntimeFrameworkVersion>2.0.0-beta-001509-00</RuntimeFrameworkVersion>
-   </PropertyGroup>
-   ```  
-where `<RuntimeFrameworkVersion>` is the version of the SDK that you installed in step 4. I found my version by looking at the folder name in `C:\Program Files\dotnet\shared\Microsoft.NETCore.App`.
+   <Project Sdk="Microsoft.NET.Sdk.Web">
+     <PropertyGroup>
+       <TargetFramework>netcoreapp2.0</TargetFramework>
+       <RuntimeFrameworkVersion>2.0.0-beta-001518-00</RuntimeFrameworkVersion>
+       <ServerGarbageCollection>true</ServerGarbageCollection>
+     </PropertyGroup>
 
-7. In this `.csproj`-file, the package references created by the template are for the 1.x version of the SDK. These needs to be changed to:  
-   ```
-   <ItemGroup>
-     <PackageReference Include="Microsoft.AspNetCore" Version="1.2.0-preview1-23668" />
-     <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="1.2.0-preview1-23668" />
-     <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="1.2.0-preview1-23668" />
-   </ItemGroup>
+     <ItemGroup>
+       <PackageReference Include="Microsoft.AspNetCore" Version="1.2.0-preview1-23668" />
+       <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="1.2.0-preview1-23668" />
+       <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="1.2.0-preview1-23668" />
+     </ItemGroup>
+   </Project>
    ```  
-If you would try to do a `dotnet restore` now, you would get an error message saying that it could not find the references. You have to manually add the feeds to your NuGet config file.
+where `<RuntimeFrameworkVersion>` is the version of the runtime that you installed on your Raspberry Pi in step 3. If you would try to do a `dotnet restore` now, you would get an error message saying that it could not find the references. You have to manually add the feeds to your NuGet config file.
 
-8. Open your NuGet.Config. Mine was located at `C:\Users\chall\AppData\Roaming\NuGet\NuGet.Config`. Add  
+7. Open your NuGet.Config. Mine was located at `C:\Users\chall\AppData\Roaming\NuGet\NuGet.Config`. Add  
    ```
    <add key="aspnetcore-dev" value="https://dotnet.myget.org/F/aspnetcore-dev/api/v3/index.json" />
    <add key="dotnet-core" value="https://dotnet.myget.org/F/dotnet-core/api/v3/index.json" />
    ```  
 to `<packageSources>`
 
-9. Now you can do the following commands from the project root:  
+8. Now you can do the following commands from the project root:  
    ```
    dotnet restore
    dotnet publish
    ```
 
-10. Take all of the files that were created in the `bin/Debug/netcoreapp2.0/publish` and copy these files to where ever you feel like it on your Raspberry Pi.
+9. Take all of the files that were created in the `bin/Debug/netcoreapp2.0/publish` and copy these files to where ever you feel like it on your Raspberry Pi.
 
-11. Now, on your device, edit the `runtimeconfig.json` in the project root, so that it looks like this:  
-    ```
-    {
-      "runtimeOptions": {
-        "framework": {
-          "name": "Microsoft.NETCore.App",
-          "version": "2.0.0-beta-001518-00"
-        },
-        "configProperties": {
-          "System.GC.Server": true
-        }
-      }
-    }
-    ```
-Where `runtimeOptions.framework.version` is the version of the runtime that you installed in step 3.
-
-12. When I now do `usr/bin/dotnet /home/challe/dev/test/test.dll.` on my device, I get `Segmentation fault`.
+10. When I now do `usr/bin/dotnet /home/challe/dev/test/test.dll.` on my device, I get `Segmentation fault`.
 
 So, I'm basically stuck here at the moment.
