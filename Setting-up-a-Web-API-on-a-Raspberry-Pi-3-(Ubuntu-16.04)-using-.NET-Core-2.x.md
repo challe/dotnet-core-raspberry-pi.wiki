@@ -41,6 +41,7 @@ where `<RuntimeFrameworkVersion>` is the version of the runtime that you install
    ```
    <add key="aspnetcore-dev" value="https://dotnet.myget.org/F/aspnetcore-dev/api/v3/index.json" />
    <add key="dotnet-core" value="https://dotnet.myget.org/F/dotnet-core/api/v3/index.json" />
+   <add key="dotnet-corefxlab" value="https://dotnet.myget.org/F/dotnet-corefxlab/api/v3/index.json" />
    ```  
 to `<packageSources>`
 
