@@ -56,3 +56,6 @@ to `<packageSources>`
 10. When I now do `usr/bin/dotnet /home/challe/dev/test/test.dll.` on my device, I get `Segmentation fault`.
 
 So, I'm basically stuck here at the moment.
+
+# Notes
+The latest version I have tested of the package references is `1.2.0-preview1-23656`. From version `1.2.0-preview1-23666` and forward, you get an error when doing `dotnet run`. I have created an issue for this problem [here](https://github.com/dotnet/cli/issues/5910)
