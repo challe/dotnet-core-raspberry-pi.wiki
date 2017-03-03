@@ -29,9 +29,9 @@ https://dotnetcli.blob.core.windows.net/dotnet/Sdk/master/dotnet-dev-win-x64.lat
      </PropertyGroup>
 
      <ItemGroup>
-       <PackageReference Include="Microsoft.AspNetCore" Version="1.2.0-preview1-23668" />
-       <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="1.2.0-preview1-23668" />
-       <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="1.2.0-preview1-23668" />
+       <PackageReference Include="Microsoft.AspNetCore" Version="1.2.0-preview1-23656" />
+       <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="1.2.0-preview1-23656" />
+       <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="1.2.0-preview1-23656" />
      </ItemGroup>
    </Project>
    ```  
