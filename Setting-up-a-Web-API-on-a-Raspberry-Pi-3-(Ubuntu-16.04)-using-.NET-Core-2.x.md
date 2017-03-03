@@ -1,4 +1,4 @@
-Please note that I am still having problems running this on my Raspberry Pi. There is currently a discussion going on over [here](https://github.com/dotnet/cli/issues/5868) where I'm asking for further help. These are all the steps I wrote down while trying to get this to work.
+Please note that I am still having problems running this on my Raspberry Pi. I created an isse [here](https://github.com/dotnet/core-setup/issues/1622) where I'm asking for further help. These are all the steps I wrote down while trying to get this to work.
 
 1. Download Ubuntu Mate 16.04 from https://ubuntu-mate.org/raspberry-pi/
 
@@ -58,4 +58,4 @@ to `<packageSources>`
 So, I'm basically stuck here at the moment.
 
 # Notes
-The latest version I have tested of the package references is `1.2.0-preview1-23656`. From version `1.2.0-preview1-23666` and forward, you get an error when doing `dotnet run`. I have created an issue for this problem [here](https://github.com/dotnet/cli/issues/5910)
+The latest version I have tested of the package references is `1.2.0-preview1-23656`. From version `1.2.0-preview1-23666` and forward, I get an error when doing `dotnet run` on my Windows machine. I have created an issue for this problem [here](https://github.com/dotnet/cli/issues/5910)
