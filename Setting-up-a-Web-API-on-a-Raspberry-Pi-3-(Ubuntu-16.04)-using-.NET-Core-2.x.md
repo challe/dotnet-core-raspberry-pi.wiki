@@ -1,4 +1,4 @@
-Please note that I am still having problems running this on my Raspberry Pi. I created an isse [here](https://github.com/dotnet/core-setup/issues/1622) where I'm asking for further help. These are all the steps I wrote down while trying to get this to work.
+Please note that I am still having problems running this on my Raspberry Pi. I created an isse [here](https://github.com/dotnet/core-setup/issues/1632) where I'm asking for further help. These are all the steps I wrote down while trying to get this to work.
 
 1. Download Ubuntu Mate 16.04 from https://ubuntu-mate.org/raspberry-pi/
 
