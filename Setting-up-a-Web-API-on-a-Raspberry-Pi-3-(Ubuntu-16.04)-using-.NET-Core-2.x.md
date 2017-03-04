@@ -24,8 +24,7 @@ https://dotnetcli.blob.core.windows.net/dotnet/Sdk/master/dotnet-dev-win-x64.lat
    <Project Sdk="Microsoft.NET.Sdk.Web">
      <PropertyGroup>
        <TargetFramework>netcoreapp2.0</TargetFramework>
-       <RuntimeFrameworkVersion>2.0.0-beta-001518-00</RuntimeFrameworkVersion>
-       <ServerGarbageCollection>true</ServerGarbageCollection>
+       <RuntimeFrameworkVersion>2.0.0-beta-001663-00</RuntimeFrameworkVersion>
      </PropertyGroup>
 
      <ItemGroup>
@@ -53,23 +52,21 @@ to `<packageSources>`
 
 9. Take all of the files that were created in the `bin/Debug/netcoreapp2.0/publish` and copy these files to where ever you feel like it on your Raspberry Pi.
 
-10. When I now try to run my API by doing `/usr/bin/dotnet /home/challe/dev/test/test.dll`, I get the following error message. I am not sure if this is a bug or not. It seems like the application is looking for the `appsettings.json` in my home directory instead of the application directory:  
-   ```
-   Unhandled Exception: System.IO.FileNotFoundException: The configuration file 'appsettings.json' was not found and is not optional. The physical path is '/home/challe/appsettings.json'.
-``` 
-I then copy my `appsettings.json` from my application directory to the home directory two levels above it. I am currently trying to figure out if my `ContentRootPath` is what is being set wrong.
-
-11. Now, I try `/usr/bin/dotnet /home/challe/dev/test/test.dll` again and can not believe my eyes:    
+10. Now, step into the directory where your DLL-files are located:  
+   `cd /home/challe/dev/test`  
+   Followed by  
+   `/usr/bin/dotnet test.dll`  
+   And you should see:  
    ```
 Hosting environment: Production
-Content root path: /home/challe
+Content root path: /home/challe/dev/test
 Now listening on: http://localhost:5000
 Application started. Press Ctrl+C to shut down.
 ```
-Here we can see that the content root path is probably set wrong as I suspected. I will look into this later.
 
-12. Visiting http://localhost:5000/api/values in the browser, locally on the Raspberry Pi now gives me these errors. I have created an issue [here](https://github.com/dotnet/core-setup/issues/1632):  
-```
+11. Visiting http://localhost:5000/api/values in the browser, locally on the Raspberry Pi, now gives me these errors.  
+  I have created an issue [here](https://github.com/dotnet/core-setup/issues/1632):  
+  ```
 warn: Microsoft.AspNetCore.Server.Kestrel[0]
       Connection processing ended abnormally
 System.MissingMethodException: Method not found: '!0 System.Span`1.get_Item(Int32)'.
@@ -135,4 +132,10 @@ System.MissingMethodException: Method not found: '!0 System.Span`1.get_Item(Int3
 # Notes
 * I was stuck at step 10 for a long time. When I did `usr/bin/dotnet /home/challe/dev/test/test.dll` on my device, I got `Segmentation fault`. After updating the runtime on my Raspberry Pi from `2.0.0-beta-001518-00` to `2.0.0-beta-001663-00`, this error does no longer occur.
 
-* The latest version I have tested of the package references is `1.2.0-preview1-23656`. From version `1.2.0-preview1-23666` and forward, I get an error when doing `dotnet run` on my Windows machine. I have created an issue for this problem [here](https://github.com/dotnet/cli/issues/5910)
+* At step 10 I previosly also got the following error message:   
+   ```
+   Unhandled Exception: System.IO.FileNotFoundException: The configuration file 'appsettings.json' was not found and is not optional. The physical path is '/home/challe/appsettings.json'.
+``` 
+This was simply because I was standing in my home folder when trying to run the DLL using `usr/bin/dotnet /home/challe/dev/test/test.dll`. When I changed my current directory to the root of my application using `cd /home/challe/dev/test` followed by `usr/bin/dotnet test.dll`, this was no longer a problem.
+
+* The latest version I have tested of the package references is `1.2.0-preview1-23656`. From version `1.2.0-preview1-23666` and forward, I get an error when doing `dotnet run` on my Windows machine. I have created an issue for this problem [here](https://github.com/aspnet/Home/issues/1947)
