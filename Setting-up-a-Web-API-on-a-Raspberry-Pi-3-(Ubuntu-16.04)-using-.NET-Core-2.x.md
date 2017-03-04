@@ -53,9 +53,86 @@ to `<packageSources>`
 
 9. Take all of the files that were created in the `bin/Debug/netcoreapp2.0/publish` and copy these files to where ever you feel like it on your Raspberry Pi.
 
-10. When I now do `usr/bin/dotnet /home/challe/dev/test/test.dll.` on my device, I get `Segmentation fault`.
+10. When I now try to run my API by doing `/usr/bin/dotnet /home/challe/dev/test/test.dll`, I get the following error message. I am not sure if this is a bug or not. It seems like the application is looking for the `appsettings.json` in my home directory instead of the application directory:  
+   ```
+   Unhandled Exception: System.IO.FileNotFoundException: The configuration file 'appsettings.json' was not found and is not optional. The physical path is '/home/challe/appsettings.json'.
+``` 
+I then copy my `appsettings.json` from my application directory to the home directory two levels above it. I am currently trying to figure out if my `ContentRootPath` is what is being set wrong.
 
-So, I'm basically stuck here at the moment.
+11. Now, I try `/usr/bin/dotnet /home/challe/dev/test/test.dll` again and can not believe my eyes:    
+   ```
+Hosting environment: Production
+Content root path: /home/challe
+Now listening on: http://localhost:5000
+Application started. Press Ctrl+C to shut down.
+```
+Here we can see that the content root path is probably set wrong as I suspected. I will look into this later.
+
+12. Visiting http://localhost:5000/api/values in the browser, locally on the Raspberry Pi now gives me these errors:  
+```
+warn: Microsoft.AspNetCore.Server.Kestrel[0]
+      Connection processing ended abnormally
+System.MissingMethodException: Method not found: '!0 System.Span`1.get_Item(Int32)'.
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Infrastructure.MemoryPoolIteratorExtensions.GetKnownVersion(Span`1 span, String& knownVersion)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame.TakeStartLine(ReadableBuffer buffer, ReadCursor& consumed, ReadCursor& examined)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame`1.<RequestProcessingAsync>d__2.MoveNext()
+warn: Microsoft.AspNetCore.Server.Kestrel[0]
+      Connection processing ended abnormally
+System.MissingMethodException: Method not found: '!0 System.Span`1.get_Item(Int32)'.
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Infrastructure.MemoryPoolIteratorExtensions.GetKnownVersion(Span`1 span, String& knownVersion)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame.TakeStartLine(ReadableBuffer buffer, ReadCursor& consumed, ReadCursor& examined)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame`1.<RequestProcessingAsync>d__2.MoveNext()
+warn: Microsoft.AspNetCore.Server.Kestrel[0]
+      Connection processing ended abnormally
+System.MissingMethodException: Method not found: '!0 System.Span`1.get_Item(Int32)'.
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Infrastructure.MemoryPoolIteratorExtensions.GetKnownVersion(Span`1 span, String& knownVersion)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame.TakeStartLine(ReadableBuffer buffer, ReadCursor& consumed, ReadCursor& examined)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame`1.<RequestProcessingAsync>d__2.MoveNext()
+warn: Microsoft.AspNetCore.Server.Kestrel[0]
+      Connection processing ended abnormally
+System.MissingMethodException: Method not found: '!0 System.Span`1.get_Item(Int32)'.
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Infrastructure.MemoryPoolIteratorExtensions.GetKnownVersion(Span`1 span, String& knownVersion)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame.TakeStartLine(ReadableBuffer buffer, ReadCursor& consumed, ReadCursor& examined)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame`1.<RequestProcessingAsync>d__2.MoveNext()
+warn: Microsoft.AspNetCore.Server.Kestrel[0]
+      Connection processing ended abnormally
+System.MissingMethodException: Method not found: '!0 System.Span`1.get_Item(Int32)'.
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Infrastructure.MemoryPoolIteratorExtensions.GetKnownVersion(Span`1 span, String& knownVersion)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame.TakeStartLine(ReadableBuffer buffer, ReadCursor& consumed, ReadCursor& examined)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame`1.<RequestProcessingAsync>d__2.MoveNext()
+warn: Microsoft.AspNetCore.Server.Kestrel[0]
+      Connection processing ended abnormally
+System.MissingMethodException: Method not found: '!0 System.Span`1.get_Item(Int32)'.
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Infrastructure.MemoryPoolIteratorExtensions.GetKnownVersion(Span`1 span, String& knownVersion)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame.TakeStartLine(ReadableBuffer buffer, ReadCursor& consumed, ReadCursor& examined)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame`1.<RequestProcessingAsync>d__2.MoveNext()
+warn: Microsoft.AspNetCore.Server.Kestrel[0]
+      Connection processing ended abnormally
+System.MissingMethodException: Method not found: '!0 System.Span`1.get_Item(Int32)'.
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Infrastructure.MemoryPoolIteratorExtensions.GetKnownVersion(Span`1 span, String& knownVersion)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame.TakeStartLine(ReadableBuffer buffer, ReadCursor& consumed, ReadCursor& examined)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame`1.<RequestProcessingAsync>d__2.MoveNext()
+warn: Microsoft.AspNetCore.Server.Kestrel[0]
+      Connection processing ended abnormally
+System.MissingMethodException: Method not found: '!0 System.Span`1.get_Item(Int32)'.
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Infrastructure.MemoryPoolIteratorExtensions.GetKnownVersion(Span`1 span, String& knownVersion)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame.TakeStartLine(ReadableBuffer buffer, ReadCursor& consumed, ReadCursor& examined)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame`1.<RequestProcessingAsync>d__2.MoveNext()
+warn: Microsoft.AspNetCore.Server.Kestrel[0]
+      Connection processing ended abnormally
+System.MissingMethodException: Method not found: '!0 System.Span`1.get_Item(Int32)'.
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Infrastructure.MemoryPoolIteratorExtensions.GetKnownVersion(Span`1 span, String& knownVersion)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame.TakeStartLine(ReadableBuffer buffer, ReadCursor& consumed, ReadCursor& examined)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame`1.<RequestProcessingAsync>d__2.MoveNext()
+warn: Microsoft.AspNetCore.Server.Kestrel[0]
+      Connection processing ended abnormally
+System.MissingMethodException: Method not found: '!0 System.Span`1.get_Item(Int32)'.
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Infrastructure.MemoryPoolIteratorExtensions.GetKnownVersion(Span`1 span, String& knownVersion)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame.TakeStartLine(ReadableBuffer buffer, ReadCursor& consumed, ReadCursor& examined)
+   at Microsoft.AspNetCore.Server.Kestrel.Internal.Http.Frame`1.<RequestProcessingAsync>d__2.MoveNext()
+```
 
 # Notes
-The latest version I have tested of the package references is `1.2.0-preview1-23656`. From version `1.2.0-preview1-23666` and forward, I get an error when doing `dotnet run` on my Windows machine. I have created an issue for this problem [here](https://github.com/dotnet/cli/issues/5910)
+* I was stuck at step 10 for a long time. When I did `usr/bin/dotnet /home/challe/dev/test/test.dll` on my device, I got `Segmentation fault`. After updating the runtime on my Raspberry Pi from `2.0.0-beta-001518-00` to `2.0.0-beta-001663-00`, this error does no longer occur.
+
+* The latest version I have tested of the package references is `1.2.0-preview1-23656`. From version `1.2.0-preview1-23666` and forward, I get an error when doing `dotnet run` on my Windows machine. I have created an issue for this problem [here](https://github.com/dotnet/cli/issues/5910)
