@@ -68,7 +68,7 @@ Application started. Press Ctrl+C to shut down.
 ```
 Here we can see that the content root path is probably set wrong as I suspected. I will look into this later.
 
-12. Visiting http://localhost:5000/api/values in the browser, locally on the Raspberry Pi now gives me these errors:  
+12. Visiting http://localhost:5000/api/values in the browser, locally on the Raspberry Pi now gives me these errors. I have created an issue [here](https://github.com/dotnet/core-setup/issues/1632):  
 ```
 warn: Microsoft.AspNetCore.Server.Kestrel[0]
       Connection processing ended abnormally
