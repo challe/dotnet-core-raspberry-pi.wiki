@@ -60,6 +60,9 @@ Now listening on: http://localhost:5000
 Application started. Press Ctrl+C to shut down.
 ```
 
+11. I then followed the instructions here to setup nginx as a reverse proxy for Kestrel:  
+https://docs.microsoft.com/en-us/aspnet/core/publishing/linuxproduction
+
 ## Using 2.x compatible packages (currently not working)
 
 Please note that I am still having problems running this on my Raspberry Pi. I created an isse [here](https://github.com/dotnet/core-setup/issues/1632) where I'm asking for further help. These are all the steps I wrote down while trying to get this to work.
