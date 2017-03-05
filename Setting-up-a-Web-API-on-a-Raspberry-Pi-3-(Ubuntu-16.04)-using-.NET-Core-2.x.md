@@ -1,6 +1,70 @@
+The steps using the 1.x compatible packages currently works!
+
+## Using 1.x compatible packages
+1. Download Ubuntu Mate 16.04 from https://ubuntu-mate.org/raspberry-pi/ and install it on your Raspberry Pi.
+
+2. Install all of the [required libraries](https://github.com/dotnet/core/blob/master/Documentation/prereqs.md) for .NET Core:  
+   `sudo apt-get install libunwind8 libunwind8-dev gettext libicu-dev liblttng-ust-dev libcurl4-openssl-dev libssl-dev uuid-dev unzip`
+
+3. Download .NET Core for [Ubuntu 16.04 arm 32](https://github.com/dotnet/core-setup). 
+You should be able to do:  
+   ```
+   wget https://dotnetcli.blob.core.windows.net/dotnet/master/Binaries/Latest/dotnet-ubuntu.16.04-arm.latest.tar.gz
+   sudo mkdir -p /usr/share/dotnet
+   sudo tar -xvf dotnet-ubuntu.16.04-arm.latest.tar.gz -C /usr/share/dotnet/
+   sudo ln -sf /usr/share/dotnet/dotnet /usr/bin/dotnet
+   ```
+
+4. Download the latest 2.x [.NET Core SDK](https://github.com/dotnet/cli#installers-and-binaries)
+
+5. Create a project using `dotnet new webapi`
+
+6. Update your `.csproj` so that it looks like this:  
+   ```
+   <Project Sdk="Microsoft.NET.Sdk.Web">
+      <PropertyGroup>
+         <TargetFramework>netcoreapp2.0</TargetFramework>
+         <RuntimeFrameworkVersion>2.0.0-beta-001663-00</RuntimeFrameworkVersion>
+      </PropertyGroup>
+
+      <ItemGroup>
+         <Folder Include="wwwroot\" />
+      </ItemGroup>
+   
+      <ItemGroup>
+         <PackageReference Include="Microsoft.AspNetCore" Version="1.0.3" />
+         <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="1.0.2" />
+         <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="1.0.1" />
+      </ItemGroup>
+   </Project>
+   ```  
+where `<RuntimeFrameworkVersion>` is the version of the runtime that you installed on your Raspberry Pi in step 3.
+
+8. Now you can do the following commands from the project root:  
+   ```
+   dotnet restore
+   dotnet publish
+   ```
+
+9. Take all of the files that were created in the `bin/Debug/netcoreapp2.0/publish` and copy these files to where ever you feel like it on your Raspberry Pi.
+
+10. Now, step into the directory where your DLL-files are located:  
+   `cd /home/challe/dev/test`  
+   Followed by  
+   `/usr/bin/dotnet test.dll`  
+   And you should see:  
+   ```
+Hosting environment: Production
+Content root path: /home/challe/dev/test
+Now listening on: http://localhost:5000
+Application started. Press Ctrl+C to shut down.
+```
+
+## Using 2.x compatible packages (currently not working)
+
 Please note that I am still having problems running this on my Raspberry Pi. I created an isse [here](https://github.com/dotnet/core-setup/issues/1632) where I'm asking for further help. These are all the steps I wrote down while trying to get this to work.
 
-## Steps
+
 1. Download Ubuntu Mate 16.04 from https://ubuntu-mate.org/raspberry-pi/ and install it on your Raspberry Pi.
 
 2. Install all of the [required libraries](https://github.com/dotnet/core/blob/master/Documentation/prereqs.md) for .NET Core:  
