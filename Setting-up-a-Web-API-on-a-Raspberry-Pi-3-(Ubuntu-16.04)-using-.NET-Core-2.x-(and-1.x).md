@@ -80,7 +80,7 @@ to `<packageSources>`
 3. Now, step into the directory where your DLL-files are located:  
    `cd /home/challe/dev/test`  
    Followed by  
-   `/usr/bin/dotnet test.dll`  
+   `dotnet test.dll`  
    And you should see:  
    ```
 Hosting environment: Production
