@@ -78,16 +78,16 @@ to `<packageSources>`
 2. Take all of the files that were created in the `bin/Debug/netcoreapp2.0/publish` and copy these files to where ever you feel like it on your Raspberry Pi.
 
 3. Now, step into the directory where your DLL-files are located:  
-   `cd /home/challe/dev/test`  
-   Followed by  
-   `dotnet test.dll`  
-   And you should see:  
+`cd /home/challe/dev/test`  
+Followed by  
+`dotnet test.dll`  
+And you should see:  
    ```
-Hosting environment: Production
-Content root path: /home/challe/dev/test
-Now listening on: http://localhost:5000
-Application started. Press Ctrl+C to shut down.
-```
+   Hosting environment: Production
+   Content root path: /home/challe/dev/test
+   Now listening on: http://localhost:5000
+   Application started. Press Ctrl+C to shut down.
+   ```
 
 4. I then followed the instructions here to setup nginx as a reverse proxy for Kestrel:  
 https://docs.microsoft.com/en-us/aspnet/core/publishing/linuxproduction
