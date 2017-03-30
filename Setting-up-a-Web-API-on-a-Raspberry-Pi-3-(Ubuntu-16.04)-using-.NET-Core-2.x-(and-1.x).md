@@ -42,7 +42,12 @@ You should be able to do:
 where `<RuntimeFrameworkVersion>` is the version of the runtime that you installed on your Raspberry Pi in step 3 above.
 
 ## Using 2.x compatible packages
-1. The template used by `dotnet new webapi` creates references to the 1.x version of the required packages in your `.csproj`-file. These needs to be changed to 2.x compatible versions (there is an open issue [here](https://github.com/dotnet/templating/issues/403) for updating the template). Update your `.csproj` so that it looks like this:  
+1. Update 2017-03-30! In the issue [here](https://github.com/challe/dotnet-core-raspberry-pi/issues/2), nicolasr75 said:   
+   > "the current dotnet webapi template seems to reference packages of version 1.2.0.* now, so I did not have to change anything. The runtime I installed was 2.0.0-beta-001861-00
+
+   If this is also the case for you, you can skip step 1 and 2. Below is my original instructions for when I made this work:   
+
+   The template used by `dotnet new webapi` creates references to the 1.x version of the required packages in your `.csproj`-file. These needs to be changed to 2.x compatible versions (there is an open issue [here](https://github.com/dotnet/templating/issues/403) for updating the template). Update your `.csproj` so that it looks like this:  
    ```
    <Project Sdk="Microsoft.NET.Sdk.Web">
      <PropertyGroup>
@@ -93,6 +98,9 @@ And you should see:
 https://docs.microsoft.com/en-us/aspnet/core/publishing/linuxproduction
 
 ## Past problems 
+* Nicolasr75 has reported that he previously had issues doing `dotnet run`   
+   > This gave me an exception that the entry point lv_loop_size was not found in libuv. I checked my version of libuv and it was 0.10.0! I ran apt-get again but it always grabbed this version. I then downloaded the newest version from there web site and compiled it manually. After that it worked. Maybe others experience the same issue. I tested on a Raspberry PI 3 with Ubuntu 16.04 and Mate desktop.
+
 * I was stuck at trying to run my API using `usr/bin/dotnet /home/challe/dev/test/test.dll` on my Raspberry Pi. I got `Segmentation fault`. After updating the runtime on my Raspberry Pi from `2.0.0-beta-001518-00` to `2.0.0-beta-001663-00`, this error does no longer occurs.
 
 * Using the 2.x compatible versions, I previously got an error when doing `dotnet run` on my Windows machine. I created an issue for this problem [here](https://github.com/aspnet/Home/issues/1947). 2017-03-09: It seems to be working fine now using the absolute latest version from the aspnetcore-ci-dev feed.
